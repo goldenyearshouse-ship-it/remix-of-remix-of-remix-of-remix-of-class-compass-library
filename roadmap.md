@@ -154,3 +154,10 @@
 - [ ] Connect Radio song, artist and station previews with separate recent searches.
 - [ ] Connect Games previews and counts while preserving category context and worker search.
 - [ ] Verify keyboard, recent searches, full-results navigation, phone sizing and both themes; run tests and commit.
+
+# Entertainment performance
+
+- [ ] Regenerate compact totals automatically during production builds.
+- [ ] Skip unused icon downloads, speculative link loading and festive animation on the hub; defer its closed menu.
+- [ ] Honour low-resource device and Save-Data signals for festive animation elsewhere.
+- [ ] Verify focused tests, phone/desktop navigation, requests and build checks.

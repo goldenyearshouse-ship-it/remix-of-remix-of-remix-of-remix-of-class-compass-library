@@ -3,7 +3,7 @@ import { liveTvCountryCounts } from '../src/lib/freshflix/live-tv';
 import { getVjCatalog, getNonTranslatedCatalog } from '../src/lib/freshflix/luganda-movies';
 import radioMetadata from '../src/lib/music/radio-catalog-metadata.json';
 
-// Run with bun scripts/build-entertainment-counts.ts after updating any catalog.
+// Production builds regenerate this summary; run bun run counts:entertainment for a manual refresh.
 // Only this tiny summary enters the Entertainment page, not the full catalogs.
 const read = async (path: string) => JSON.parse(await readFile(path, 'utf8'));
 const [music, djerycom, freshteacher, games, videos] = await Promise.all([

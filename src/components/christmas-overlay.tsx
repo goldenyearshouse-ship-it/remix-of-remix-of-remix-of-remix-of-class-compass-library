@@ -5,6 +5,13 @@ import { getCelebration, type Celebration } from '@/lib/seasonal';
 // the decoration used by munowatch.com. Only lights, crystals and snowdots.
 const bulbColors = ['#ff4d4d', '#ffd54a', '#4caf50', '#40c4ff', '#ff80ab'];
 
+/** Missing device hints preserve the normal mode; known constrained devices get steady artwork. */
+export function preferSteadyDecoration(device: { hardwareConcurrency?: number; deviceMemory?: number; connection?: { saveData?: boolean } }) {
+  return device.connection?.saveData === true
+    || (device.hardwareConcurrency !== undefined && device.hardwareConcurrency <= 4)
+    || (device.deviceMemory !== undefined && device.deviceMemory <= 2);
+}
+
 function decorationSprite(size: number, pad: number, draw: (ctx: CanvasRenderingContext2D, radius: number) => void) {
   const canvas = document.createElement('canvas');
   const width = size + 2 * Math.ceil(size * pad);
@@ -80,15 +87,18 @@ export function SeasonalOverlay() {
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const updateMotion = () => setReducedMotion(motion.matches);
+    const connection = (navigator as Navigator & { connection?: EventTarget & { saveData?: boolean } }).connection;
+    const updateMotion = () => setReducedMotion(motion.matches || preferSteadyDecoration(navigator));
     const updateSeason = () => setActive(getCelebration(new Date()));
     updateSeason();
     updateMotion();
     motion.addEventListener('change', updateMotion);
+    connection?.addEventListener('change', updateMotion);
     const timer = window.setInterval(updateSeason, 60_000);
     return () => {
       window.clearInterval(timer);
       motion.removeEventListener('change', updateMotion);
+      connection?.removeEventListener('change', updateMotion);
     };
   }, []);
 

@@ -1,6 +1,6 @@
 import { cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ChristmasOverlay } from '@/components/christmas-overlay';
+import { ChristmasOverlay, preferSteadyDecoration } from '@/components/christmas-overlay';
 
 afterEach(() => { cleanup(); document.querySelector('.wooden-top-bar')?.remove(); vi.useRealTimers(); vi.restoreAllMocks(); });
 
@@ -41,6 +41,11 @@ describe('Christmas decoration motion', () => {
     expect(context.clip).not.toHaveBeenCalled();
     expect(animation).not.toHaveBeenCalled();
   });
+  it('keeps decoration steady on a low-cost phone even without reduced motion', () => {
+    vi.spyOn(navigator, 'hardwareConcurrency', 'get').mockReturnValue(4);
+    const { animation } = setup(false);
+    expect(animation).not.toHaveBeenCalled();
+  });
   it('draws Eid lanterns and crescents with animated golden particles', () => {
     const { context, animation } = setup(false, new Date(2026, 2, 20, 12));
     expect(document.querySelector('canvas')?.getAttribute('data-celebration')).toBe('eid-al-fitr');
@@ -53,4 +58,12 @@ describe('Christmas decoration motion', () => {
     expect(context.closePath).toHaveBeenCalled();
     expect(animation).not.toHaveBeenCalled();
   });
+});
+
+describe('Low-resource decoration policy', () => {
+  it('honours Save-Data', () => { expect(preferSteadyDecoration({ connection: { saveData: true }, hardwareConcurrency: 8 })).toBe(true); });
+  it('uses steady artwork on phones with at most 2 GB RAM', () => { expect(preferSteadyDecoration({ deviceMemory: 2, hardwareConcurrency: 8 })).toBe(true); });
+  it('uses steady artwork on devices with at most four logical cores', () => { expect(preferSteadyDecoration({ hardwareConcurrency: 4 })).toBe(true); });
+  it('retains normal animation when no constrained-device hints are available', () => { expect(preferSteadyDecoration({})).toBe(false); });
+  it('retains normal animation on more capable devices', () => { expect(preferSteadyDecoration({ hardwareConcurrency: 8, deviceMemory: 8, connection: { saveData: false } })).toBe(false); });
 });
