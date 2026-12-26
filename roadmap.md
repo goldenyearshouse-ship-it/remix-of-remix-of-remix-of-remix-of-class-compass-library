@@ -173,3 +173,9 @@
 - [ ] Reorder the six cards, add a red video play icon, and pulse red LIVE indicators with reduced-motion support.
 - [ ] Give all six sections their own Quick Links and Legal destinations and relevant text.
 - [ ] Verify mobile/desktop appearance, footer navigation, publishing entries and build checks; save changes.
+
+# Comprehensive information pages
+
+- [x] Expand About Us, Disclaimer, Terms of Service and Privacy Policy across the Library and all six Entertainment sections with verified practices.
+- [x] Check all 28 rendered pages and 320px privacy-page readability; section link/export/ad-exclusion tests pass and the build is clean.
+- [ ] Owner review of legal wording before production deployment (requires the owner's review and applicable legal advice).
