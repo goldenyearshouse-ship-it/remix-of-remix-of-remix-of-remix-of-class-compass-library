@@ -164,5 +164,6 @@
 
 # Seasonal switch and narrow-phone title
 
+- [x] Make the seasonal switch stop festive door audio and restore the creak; all 33 focused tests pass, with real playback, remembered choices and switching verified at 320px and desktop.
 - [x] Add an app-wide snowflake switch in each top bar, retaining low-resource safeguards; 18 focused tests pass, including cancellation and saved preferences.
 - [x] Fit the complete Library title on 320px phones; browser checks pass for all seven section switches, navigation and reload, and phone/desktop appearance.
