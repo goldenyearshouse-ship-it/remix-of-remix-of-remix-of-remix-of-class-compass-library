@@ -13,6 +13,7 @@
 
 # Entertainment navigation
 
+- [x] Add catalog totals to all six Entertainment cards using a compact summary; all 15 focused tests pass and counts fit at 320px, 360px and 1280px in both themes. Regenerate with `bun scripts/build-entertainment-counts.ts` after catalog changes.
 - [x] Redesign all six destinations as horizontal cards with coordinated icon badges, short descriptions and live labels; browser checks pass at 320px, 360px, 768px and 1280px in both themes, Radio navigation works, and all 51 publishing/theme tests pass.
 - [x] Split Entertainment into six cards for FreshFlix, Fresh Radio, Fresh TV, FreshTube, Fresh Music and Fresh Games; all six destinations and returns pass browser checks, with cards above the bottom bar at 360×519, 390×844 and desktop sizes in both themes; all 33 focused tests pass.
 - [x] Replace the four bottom links with Library and Entertainment; preserve existing section themes.
