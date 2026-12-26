@@ -1,8 +1,10 @@
-import { cleanup, render } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ChristmasOverlay, preferSteadyDecoration } from '@/components/christmas-overlay';
+import { SnowflakeToggle } from '@/components/navigation/snowflake-toggle';
+import { SEASONAL_PREFERENCE_KEY, setSeasonalEnabled } from '@/lib/seasonal-preference';
 
-afterEach(() => { cleanup(); document.querySelector('.wooden-top-bar')?.remove(); vi.useRealTimers(); vi.restoreAllMocks(); });
+afterEach(() => { cleanup(); setSeasonalEnabled(true); localStorage.clear(); document.querySelector('.wooden-top-bar')?.remove(); vi.useRealTimers(); vi.restoreAllMocks(); });
 
 describe('Christmas decoration motion', () => {
   function setup(reduced: boolean, date = new Date(2026, 11, 20)) {
@@ -28,10 +30,35 @@ describe('Christmas decoration motion', () => {
     render(<ChristmasOverlay />);
     return { context, animation };
   }
-  it('animates snow without needing a visitor control', () => {
+  it('animates snow by default', () => {
     const { context, animation } = setup(false);
     expect(animation).toHaveBeenCalled();
     expect(context.arc).toHaveBeenCalled();
+  });
+  it('switches decoration off and on across every mounted control', () => {
+    setup(false);
+    render(<><SnowflakeToggle /><SnowflakeToggle /></>);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Turn off seasonal animation' })[0]!);
+    expect(screen.queryByTestId('christmas-decoration')).toBeNull();
+    expect(screen.getAllByRole('button', { name: 'Turn on seasonal animation' })).toHaveLength(2);
+    expect(localStorage.getItem(SEASONAL_PREFERENCE_KEY)).toBe('off');
+    fireEvent.click(screen.getAllByRole('button', { name: 'Turn on seasonal animation' })[1]!);
+    expect(screen.getByTestId('christmas-decoration')).toBeTruthy();
+    expect(localStorage.getItem(SEASONAL_PREFERENCE_KEY)).toBe('on');
+  });
+  it('restores an off preference after remounting', () => {
+    localStorage.setItem(SEASONAL_PREFERENCE_KEY, 'off');
+    setup(false);
+    expect(screen.queryByTestId('christmas-decoration')).toBeNull();
+    cleanup();
+    render(<ChristmasOverlay />);
+    expect(screen.queryByTestId('christmas-decoration')).toBeNull();
+  });
+  it('cancels the pending animation frame when switched off', () => {
+    const cancel = vi.spyOn(window, 'cancelAnimationFrame');
+    setup(false);
+    act(() => setSeasonalEnabled(false));
+    expect(cancel).toHaveBeenCalledWith(1);
   });
   it('keeps steady lights and no snowfall for reduced motion', () => {
     const { context, animation } = setup(true);

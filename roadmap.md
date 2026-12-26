@@ -161,3 +161,8 @@
 - [ ] Skip unused icon downloads, speculative link loading and festive animation on the hub; defer its closed menu.
 - [ ] Honour low-resource device and Save-Data signals for festive animation elsewhere.
 - [ ] Verify focused tests, phone/desktop navigation, requests and build checks.
+
+# Seasonal switch and narrow-phone title
+
+- [x] Add an app-wide snowflake switch in each top bar, retaining low-resource safeguards; 18 focused tests pass, including cancellation and saved preferences.
+- [x] Fit the complete Library title on 320px phones; browser checks pass for all seven section switches, navigation and reload, and phone/desktop appearance.

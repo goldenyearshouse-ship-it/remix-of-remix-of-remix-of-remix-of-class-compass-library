@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { getCelebration, type Celebration } from '@/lib/seasonal';
+import { useSeasonalEnabled } from '@/lib/seasonal-preference';
 
 // Christmas artwork adapted from Init HTML's MIT-licensed Init Seasonal v1.0.0,
 // the decoration used by munowatch.com. Only lights, crystals and snowdots.
@@ -81,6 +82,7 @@ function bulbSprite(color: string, scale: number) {
 
 /** Self-contained decoration: no remote scripts, images or media requests. */
 export function SeasonalOverlay() {
+  const enabled = useSeasonalEnabled();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [active, setActive] = useState<Celebration | null>(null);
   const [reducedMotion, setReducedMotion] = useState(true);
@@ -103,7 +105,7 @@ export function SeasonalOverlay() {
   }, []);
 
   useEffect(() => {
-    if (!active) return;
+    if (!active || !enabled) return;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return;
@@ -363,9 +365,9 @@ export function SeasonalOverlay() {
       window.removeEventListener('resize', resize);
       document.removeEventListener('visibilitychange', syncVisibility);
     };
-  }, [active, reducedMotion]);
+  }, [active, reducedMotion, enabled]);
 
-  if (!active) return null;
+  if (!active || !enabled) return null;
   return <canvas ref={canvasRef} className="christmas-canvas" data-testid="christmas-decoration" data-celebration={active} aria-hidden="true" />;
 }
 
