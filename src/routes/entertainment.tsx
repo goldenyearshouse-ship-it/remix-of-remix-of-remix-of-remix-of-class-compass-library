@@ -1,5 +1,5 @@
 import { createFileRoute, Link, linkOptions } from '@tanstack/react-router';
-import { ChevronRight, Clapperboard, Gamepad2, GraduationCap, Music2, Radio, Tv } from 'lucide-react';
+import { ChevronRight, Clapperboard, Gamepad2, Music2, Radio, Tv, Youtube } from 'lucide-react';
 import { pageMeta } from '@/lib/site';
 import counts from '@/data/entertainment-counts.json';
 
@@ -15,10 +15,10 @@ export const Route = createFileRoute('/entertainment')({
 
 const destinations = [
   { link: linkOptions({ to: '/freshflix', search: { page: 1 } }), name: 'FreshFlix', description: 'Discover movies and series', tone: 'flix', countLabel: 'movies', Icon: Clapperboard, live: false },
-  { link: linkOptions({ to: '/radio', search: {} }), name: 'Fresh Radio', description: 'Listen to live radio stations', tone: 'radio', countLabel: 'radio stations', Icon: Radio, live: true },
   { link: linkOptions({ to: '/tv', search: {} }), name: 'Fresh TV', description: 'Watch live television channels', tone: 'tv', countLabel: 'TV stations', Icon: Tv, live: true },
-  { link: linkOptions({ to: '/tube' }), name: 'FreshTube', description: 'Explore educational videos', tone: 'tube', countLabel: 'educational videos', Icon: GraduationCap, live: false },
+  { link: linkOptions({ to: '/tube' }), name: 'FreshTube', description: 'Explore educational videos', tone: 'tube', countLabel: 'educational videos', Icon: Youtube, live: false },
   { link: linkOptions({ to: '/music' }), name: 'Fresh Music', description: 'Find songs and musicians', tone: 'music', countLabel: 'songs', Icon: Music2, live: false },
+  { link: linkOptions({ to: '/radio', search: {} }), name: 'Fresh Radio', description: 'Listen to live radio stations', tone: 'radio', countLabel: 'radio stations', Icon: Radio, live: true },
   { link: linkOptions({ to: '/games' }), name: 'Fresh Games', description: 'Play and discover online games', tone: 'games', countLabel: 'games', Icon: Gamepad2, live: false },
 ] as const;
 
@@ -36,7 +36,7 @@ function EntertainmentPage() {
             <Icon aria-hidden="true" strokeWidth={1.9} />
           </span>
           <div className="entertainment-card-copy">
-            <div className="entertainment-card-title"><h2>{name}</h2>{live && <span className="entertainment-live">Live</span>}</div>
+            <div className="entertainment-card-title"><h2>{name}</h2>{live && <span className="entertainment-live">LIVE</span>}</div>
             <p>{description}</p>
             <span className="entertainment-card-count"><strong>{counts[tone].toLocaleString('en-US')}</strong> {countLabel}</span>
           </div>

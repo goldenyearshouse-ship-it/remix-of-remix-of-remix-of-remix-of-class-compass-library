@@ -1234,8 +1234,8 @@ html[data-app="games"] .app-bottom-nav { --app-tab-accent: var(--fresh-accent-in
 .platform-stat-label { order:2; color:var(--stats-label); font-size:12px; font-weight:600; text-align:center; line-height:1.4; }
 .platform-stat-value { max-width:100%; margin:0 0 5px; font-size:28px; line-height:1.15; font-weight:800; letter-spacing:-.035em; font-variant-numeric:tabular-nums; white-space:nowrap; }
 /* Entertainment destination accents stay readable against either theme. */
-:root { --entertainment-flix:oklch(.53 .2 25); --entertainment-radio:oklch(.52 .13 62); --entertainment-tv:oklch(.5 .17 255); --entertainment-tube:oklch(.48 .13 150); --entertainment-music:oklch(.52 .19 310); --entertainment-games:oklch(.47 .1 190); }
-.dark { --entertainment-flix:oklch(.76 .14 25); --entertainment-radio:oklch(.8 .13 75); --entertainment-tv:oklch(.76 .12 255); --entertainment-tube:oklch(.78 .13 150); --entertainment-music:oklch(.78 .13 310); --entertainment-games:oklch(.78 .1 190); }
+:root { --entertainment-flix:oklch(.53 .2 25); --entertainment-radio:oklch(.52 .13 62); --entertainment-tv:oklch(.5 .17 255); --entertainment-tube:#d00000; --entertainment-live:#c90000; --entertainment-music:oklch(.52 .19 310); --entertainment-games:oklch(.47 .1 190); }
+.dark { --entertainment-flix:oklch(.76 .14 25); --entertainment-radio:oklch(.8 .13 75); --entertainment-tv:oklch(.76 .12 255); --entertainment-tube:#ff4545; --entertainment-live:#ff6666; --entertainment-music:oklch(.78 .13 310); --entertainment-games:oklch(.78 .1 190); }
 .entertainment-page { max-width:1040px; margin:0 auto; padding:clamp(20px,3vw,36px) 24px 32px; color:var(--foreground); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
 .entertainment-heading { margin-bottom:24px; text-align:center; }
 .entertainment-eyebrow { color:var(--primary); font-weight:700; font-size:12px; letter-spacing:.04em; margin:0 0 6px; }
@@ -1254,14 +1254,18 @@ html[data-app="games"] .app-bottom-nav { --app-tab-accent: var(--fresh-accent-in
 .entertainment-card:focus-visible { outline:3px solid var(--ring); outline-offset:4px; }
 .entertainment-card-icon { display:grid; place-items:center; width:64px; height:64px; border-radius:18px; background:color-mix(in oklab,var(--destination-accent) 12%,var(--card)); color:var(--destination-accent); }
 .entertainment-card-icon svg { width:32px; height:32px; }
+.entertainment-card[data-tone="tube"] .entertainment-card-icon svg { fill:var(--entertainment-tube); stroke:none; }
+.entertainment-card[data-tone="tube"] .entertainment-card-icon svg path:last-child { fill:white; }
 .entertainment-card-copy { min-width:0; }
 .entertainment-card-title { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:5px; }
 .entertainment-card h2 { font-size:19px; font-weight:750; line-height:1.25; margin:0; }
 .entertainment-card p { color:var(--muted-foreground); font-size:14px; line-height:1.45; margin:0; overflow-wrap:anywhere; }
 .entertainment-card-count { display:block; margin-top:7px; color:var(--card-foreground); font-size:13px; line-height:1.4; overflow-wrap:anywhere; }
 .entertainment-card-count strong { font-weight:800; font-variant-numeric:tabular-nums; }
-.entertainment-live { display:inline-flex; align-items:center; gap:4px; color:var(--destination-accent); font-size:10px; line-height:1.6; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
+.entertainment-live { display:inline-flex; align-items:center; gap:4px; color:var(--entertainment-live); font-size:10px; line-height:1.6; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
 .entertainment-live::before { content:""; width:5px; height:5px; border-radius:50%; background:currentColor; }
+@keyframes entertainment-live-pulse { 0%,100% { transform:scale(1); opacity:1; } 50% { transform:scale(1.5); opacity:.6; } }
+@media(prefers-reduced-motion:no-preference) { .entertainment-live::before { animation:entertainment-live-pulse 2s ease-in-out infinite; } }
 .entertainment-card-chevron { color:var(--muted-foreground); }
 @media(max-width:699px) { .entertainment-page { padding:20px 14px 28px; } .entertainment-heading { margin-bottom:20px; } .entertainment-eyebrow { display:none; } .entertainment-grid { grid-template-columns:minmax(0,1fr); gap:10px; } .entertainment-card { grid-template-columns:56px minmax(0,1fr) 18px; gap:12px; min-height:90px; padding:14px; border-radius:16px; } .entertainment-card-icon { width:56px; height:56px; border-radius:16px; } .entertainment-card-icon svg { width:28px; height:28px; } .entertainment-card h2 { font-size:17px; } .entertainment-card p { font-size:13px; } .entertainment-card-chevron { width:18px; } }
 @media(prefers-reduced-motion:reduce) { .entertainment-card { transition:none; } .entertainment-card:hover { transform:none; } }

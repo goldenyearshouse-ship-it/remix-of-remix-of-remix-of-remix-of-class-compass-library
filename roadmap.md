@@ -167,3 +167,9 @@
 - [x] Make the seasonal switch stop festive door audio and restore the creak; all 33 focused tests pass, with real playback, remembered choices and switching verified at 320px and desktop.
 - [x] Add an app-wide snowflake switch in each top bar, retaining low-resource safeguards; 18 focused tests pass, including cancellation and saved preferences.
 - [x] Fit the complete Library title on 320px phones; browser checks pass for all seven section switches, navigation and reload, and phone/desktop appearance.
+
+# Entertainment presentation and information links
+
+- [ ] Reorder the six cards, add a red video play icon, and pulse red LIVE indicators with reduced-motion support.
+- [ ] Give all six sections their own Quick Links and Legal destinations and relevant text.
+- [ ] Verify mobile/desktop appearance, footer navigation, publishing entries and build checks; save changes.

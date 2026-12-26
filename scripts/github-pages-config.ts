@@ -6,6 +6,8 @@ import categorySlugs from '../src/data/freshflix/category-slugs.json';
 export const MAX_STATIC_PAGES = 2000;
 export function githubPagesPaths() {
   const paths = [...new Set(['/', '/about', '/cookies', '/disclaimer', '/privacy', '/terms', '/search', '/sitemap.xml',
+    '/entertainment', '/tv', '/tube', '/music', '/games',
+    ...['radio', 'tv', 'tube', 'music', 'games'].flatMap(section => ['about', 'disclaimer', 'terms', 'privacy', 'copyright'].map(kind => `/${section}/${kind}`)),
     // Radio entry pages and counter destinations must also exist on static hosting.
     '/radio', '/radio/live', '/radio/discover', '/radio/artists', '/radio/search', '/radio/top-100', '/radio/top10',
     '/radio/about', '/radio/privacy', '/radio/terms', '/radio/copyright',

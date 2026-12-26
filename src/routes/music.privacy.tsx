@@ -20,7 +20,7 @@ function PrivacyPage() {
       <p>When you load artwork or play audio, your browser connects to the services hosting those files. Those services and the website host may receive standard technical information, including your IP address, browser details and the requested file, to deliver media and maintain security.</p>
     </InfoSection>
     <InfoSection title="Advertising and future changes">
-      <p>Display advertising is not currently built into Fresh Music. If advertising, analytics, accounts or other data-using features are introduced, this policy should be updated before those features launch.</p>
+      <p>Advertising may appear on Fresh Music content pages. Read the platform privacy policy and the advertising provider's published policy for information about those services. This policy should be reviewed when features change.</p>
     </InfoSection>
     <InfoSection title="Your choices and questions">
       <p>You can clear the saved theme preference through your browser’s site-data settings. You can also avoid loading a track by not pressing its play control.</p>
