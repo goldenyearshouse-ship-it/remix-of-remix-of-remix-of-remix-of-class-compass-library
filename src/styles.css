@@ -365,6 +365,12 @@
   color: oklch(0.16 0.04 40); stroke-width: 2.6;
   filter: drop-shadow(0 1px 0 oklch(0.88 0.07 78 / 0.7)) drop-shadow(0 -1px 0 oklch(0.08 0.03 40 / 0.6));
 }
+.wooden-top-bar .library-snowflake-control { color: #ffffff; filter: none; }
+.wooden-top-bar .library-snowflake-control:hover { filter: none; }
+.library-snowflake-control svg {
+  color: #ffffff;
+  filter: drop-shadow(0 0 3px rgba(140, 190, 255, .85)) drop-shadow(0 1px 1px rgba(0, 0, 0, .65));
+}
 /* Rotate only the engraved symbol, leaving its wooden recess steady. */
 @keyframes engraved-snowflake-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: no-preference) {

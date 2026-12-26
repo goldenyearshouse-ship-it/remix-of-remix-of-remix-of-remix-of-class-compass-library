@@ -54,6 +54,26 @@ describe('Christmas decoration motion', () => {
     render(<ChristmasOverlay />);
     expect(screen.queryByTestId('christmas-decoration')).toBeNull();
   });
+  it('hides the switch after January 5, even while a page stays open', () => {
+    setup(false, new Date(2027, 0, 5, 23, 59, 30));
+    render(<SnowflakeToggle />);
+    expect(screen.getByRole('button', { name: 'Turn off seasonal animation' })).toBeTruthy();
+    act(() => { vi.advanceTimersByTime(60_000); });
+    expect(screen.queryByRole('button', { name: 'Turn off seasonal animation' })).toBeNull();
+    expect(screen.queryByTestId('christmas-decoration')).toBeNull();
+  });
+  it('hides outside celebrations and returns when the next season begins', () => {
+    setup(false, new Date(2026, 11, 17, 23, 59, 30));
+    render(<SnowflakeToggle />);
+    expect(screen.queryByRole('button', { name: 'Turn off seasonal animation' })).toBeNull();
+    act(() => { vi.advanceTimersByTime(60_000); });
+    expect(screen.getByRole('button', { name: 'Turn off seasonal animation' })).toBeTruthy();
+  });
+  it('keeps the switch available for the existing Eid decoration', () => {
+    setup(false, new Date(2026, 2, 20, 12));
+    render(<SnowflakeToggle />);
+    expect(screen.getByRole('button', { name: 'Turn off seasonal animation' })).toBeTruthy();
+  });
   it('cancels the pending animation frame when switched off', () => {
     const cancel = vi.spyOn(window, 'cancelAnimationFrame');
     setup(false);
